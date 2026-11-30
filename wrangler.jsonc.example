@@ -1,0 +1,41 @@
+// Copy to wrangler.jsonc (gitignored): `npm run setup` does this for you.
+// Replace <placeholders>. Secrets (ADMIN_TOKEN) are NOT set here: use `wrangler secret put ADMIN_TOKEN`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "page40",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+
+  // Static UI from the Vite build. Only /api/* reaches the Worker; every static file and SPA
+  // route is served by the asset layer without a Worker invocation.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Create with: npx wrangler kv namespace create PAGE40_KV   (then paste the id here)
+  "kv_namespaces": [{ "binding": "PAGE40_KV", "id": "<kv-namespace-id>" }],
+
+  // Rebuild the teletext bundle every 15 minutes.
+  "triggers": { "crons": ["*/15 * * * *"] },
+
+  // Feed endpoints (public, no keys). Same names as .dev.vars.example. See docs/FEEDS.md.
+  "vars": {
+    "PAGE40_ENV": "production",
+    "FEED_NEWS_UK": "<bbc-news-uk-rss-url>",
+    "FEED_NEWS_WORLD": "<bbc-news-world-rss-url>",
+    "FEED_TECH": "<bbc-technology-rss-url>",
+    "FEED_SCIENCE": "<bbc-science-rss-url>",
+    "FEED_BUSINESS": "<bbc-business-rss-url>",
+    "FEED_SPORT": "<bbc-sport-rss-url>",
+    "FEED_FOOTBALL": "<bbc-football-rss-url>",
+    "FEED_F1": "<bbc-formula1-rss-url>",
+    "FEED_ENTERTAINMENT": "<bbc-entertainment-rss-url>",
+    "OPEN_METEO_URL": "<open-meteo-forecast-endpoint>",
+    "FX_URL": "<fx-latest-json-url-with-base-gbp>",
+    "CRYPTO_URL": "<crypto-simple-price-json-url-in-gbp>",
+    "FEED_TIMEOUT_MS": "8000"
+  }
+}

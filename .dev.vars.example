@@ -1,0 +1,18 @@
+# Copy to .dev.vars (gitignored) for `wrangler dev`. `npm run setup` does this for you.
+# Fill each value from docs/FEEDS.md. Leave a value empty to see that section's fallback page.
+PAGE40_ENV=local
+# Optional. When set, POST /api/refresh needs "Authorization: Bearer <token>".
+ADMIN_TOKEN=
+FEED_NEWS_UK=
+FEED_NEWS_WORLD=
+FEED_TECH=
+FEED_SCIENCE=
+FEED_BUSINESS=
+FEED_SPORT=
+FEED_FOOTBALL=
+FEED_F1=
+FEED_ENTERTAINMENT=
+OPEN_METEO_URL=
+FX_URL=
+CRYPTO_URL=
+FEED_TIMEOUT_MS=8000

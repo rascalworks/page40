@@ -1,0 +1,163 @@
+/* Bedstead (CC0) - see public/fonts/README.md */
+@font-face {
+  font-family: "Bedstead";
+  src: url("/fonts/bedstead.woff2") format("woff2");
+  font-display: block;
+}
+
+:root {
+  --tt-0: #000000;
+  --tt-1: #ff0000;
+  --tt-2: #00ff00;
+  --tt-3: #ffff00;
+  --tt-4: #0000ff;
+  --tt-5: #ff00ff;
+  --tt-6: #00ffff;
+  --tt-7: #ffffff;
+  --cell-w: 12px;
+  --cell-h: 20px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; background: #0b0b0b; }
+body { overflow: hidden; font-family: system-ui, sans-serif; color: #ddd; }
+
+.stage {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  padding: max(12px, env(safe-area-inset-top)) 12px max(8px, env(safe-area-inset-bottom));
+  gap: 8px;
+}
+.tv-frame { min-height: 0; min-width: 0; width: 100%; height: 100%; overflow: hidden; display: grid; place-items: center; }
+.tv { position: relative; overflow: hidden; background: #000; padding: calc(var(--cell-h) * 0.6) var(--cell-w); }
+
+/*
+ * The screen is exactly 40x24 cells of --cell-w x --cell-h whole pixels (set from JS, 4:5 cells = 4:3 screen).
+ * Bedstead's advance is 0.6 em, so each glyph is drawn at font-size = cell height and stretched 4/3 wide.
+ */
+.tt-screen {
+  width: calc(var(--cell-w) * 40);
+  height: calc(var(--cell-h) * 24);
+  display: grid;
+  grid-template-rows: repeat(24, var(--cell-h));
+  font-family: "Bedstead", ui-monospace, "DejaVu Sans Mono", "Courier New", monospace;
+  font-size: var(--cell-h);
+  line-height: var(--cell-h);
+  user-select: none;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
+  font-kerning: none;
+  font-variant-ligatures: none;
+}
+.tt-row {
+  display: grid;
+  grid-template-columns: repeat(40, var(--cell-w));
+  grid-column: 1;
+  height: var(--cell-h);
+  overflow: hidden;
+}
+.tt-dh { height: calc(var(--cell-h) * 2); }
+.tt-cell { position: relative; width: var(--cell-w); height: 100%; overflow: hidden; white-space: pre; }
+.tt-glyph { display: block; width: calc(var(--cell-h) * 0.6); height: var(--cell-h); transform: scaleX(1.3334); transform-origin: 0 0; }
+.tt-dh .tt-glyph { transform: scale(1.3334, 2); }
+.tt-link { cursor: pointer; }
+.tt-link:hover .tt-glyph { text-decoration: underline; }
+
+.fg0 { color: var(--tt-0); } .fg1 { color: var(--tt-1); } .fg2 { color: var(--tt-2); } .fg3 { color: var(--tt-3); }
+.fg4 { color: var(--tt-4); } .fg5 { color: var(--tt-5); } .fg6 { color: var(--tt-6); } .fg7 { color: var(--tt-7); }
+.bg0 { background: var(--tt-0); } .bg1 { background: var(--tt-1); } .bg2 { background: var(--tt-2); } .bg3 { background: var(--tt-3); }
+.bg4 { background: var(--tt-4); } .bg5 { background: var(--tt-5); } .bg6 { background: var(--tt-6); } .bg7 { background: var(--tt-7); }
+
+.tt-fastext { grid-template-columns: repeat(4, calc(var(--cell-w) * 10)); }
+.tt-fast {
+  all: unset;
+  font: inherit;
+  white-space: pre;
+  cursor: pointer;
+  width: calc(var(--cell-w) * 10);
+  height: var(--cell-h);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(10, var(--cell-w));
+}
+.tt-fast:hover, .tt-fast:focus-visible { text-decoration: underline; }
+.tt-fast.fg1 { color: var(--tt-1); } .tt-fast.fg2 { color: var(--tt-2); } .tt-fast.fg3 { color: var(--tt-3); } .tt-fast.fg6 { color: var(--tt-6); }
+
+/* Toolbar under the set */
+.toolbar { display: flex; justify-content: center; gap: 8px; }
+.toolbar button, .settings button {
+  font: 600 13px/1 system-ui, sans-serif;
+  background: #1d1d1d;
+  color: #eee;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.toolbar button[aria-pressed="true"] { border-color: #0ff; color: #0ff; }
+.toolbar button:disabled { opacity: 0.4; cursor: default; }
+
+/* Remote drawer */
+.remote {
+  position: fixed;
+  right: 12px;
+  bottom: 56px;
+  width: 196px;
+  padding: 12px;
+  border-radius: 22px 22px 14px 14px;
+  background: linear-gradient(#3a3a3a, #232323);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 #555;
+  transform: translateY(calc(100% + 80px));
+  transition: transform 180ms ease;
+  z-index: 10;
+}
+.remote.open { transform: translateY(0); }
+.remote-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.remote-brand { font-family: "Bedstead", monospace; color: #ff0; font-size: 14px; letter-spacing: 1px; }
+.remote-close, .settings-title button { background: none !important; border: none !important; font-size: 20px !important; color: #aaa !important; padding: 0 4px !important; }
+.remote-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rkey {
+  font: 700 16px/1 system-ui, sans-serif;
+  color: #eee;
+  background: linear-gradient(#5a5a5a, #3c3c3c);
+  border: none;
+  border-radius: 10px;
+  height: 38px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #111;
+}
+.rkey:active { transform: translateY(1px); box-shadow: 0 1px 0 #111; }
+.rkey.zero { grid-column: 2; }
+.rkey.text { font-size: 12px; letter-spacing: 1px; }
+.remote-fast { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+.fkey { height: 18px; border: none; border-radius: 9px; cursor: pointer; box-shadow: 0 2px 0 #111; }
+.fkey.red { background: #e22; } .fkey.green { background: #2c2; } .fkey.yellow { background: #ee2; } .fkey.cyan { background: #2dd; }
+.remote-row { display: flex; gap: 8px; margin-top: 8px; }
+.remote-row .wide { flex: 1; }
+
+/* Settings */
+.settings {
+  position: fixed;
+  left: 50%;
+  bottom: 56px;
+  transform: translateX(-50%);
+  width: min(360px, calc(100vw - 24px));
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 12px 14px;
+  z-index: 11;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+.settings-title { display: flex; justify-content: space-between; font-family: "Bedstead", monospace; color: #0ff; margin-bottom: 8px; }
+.settings-item { display: flex; gap: 10px; align-items: center; padding: 8px 0; font-size: 14px; cursor: pointer; }
+.settings-item input { width: 18px; height: 18px; accent-color: #0ff; }
+.settings-note { margin: 6px 0 0; font-size: 12px; color: #888; }
+
+@media (max-width: 520px) {
+  .remote { left: 12px; right: 12px; width: auto; }
+}

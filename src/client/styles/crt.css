@@ -1,0 +1,40 @@
+/* CRT mode: phosphor glow, scanlines, vignette and a curved tube edge. Off = crisp flat pixels. */
+.tv.flat .tt-screen { image-rendering: pixelated; }
+
+.tv.crt {
+  border-radius: 3.5% / 4.5%;
+  box-shadow: 0 0 0 2px #111, 0 0 40px rgba(120, 160, 255, 0.08);
+}
+.tv.crt .tt-screen {
+  filter: saturate(1.1) contrast(1.05);
+  text-shadow: 0 0 3px currentColor, 0 0 1px currentColor;
+}
+.tv.crt::before,
+.tv.crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+/* Scanlines: one dark line every 2 px of the displayed height. */
+.tv.crt::before {
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0.28) 2px, rgba(0, 0, 0, 0) 3px);
+  mix-blend-mode: multiply;
+}
+/* Curvature: vignette plus a soft highlight, so the flat box reads as a curved tube. */
+.tv.crt::after {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 45%),
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.55) 100%);
+  border-radius: inherit;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+}
+.tv.crt .tt-screen { animation: crt-flicker 6s infinite steps(1); }
+@keyframes crt-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.985; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv.crt .tt-screen { animation: none; }
+}
