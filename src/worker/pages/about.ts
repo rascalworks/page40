@@ -21,7 +21,7 @@ export function aboutPage(meta: Omit<BundleMeta, "pageCount">, pageCount: number
     const ok = meta.health.filter((h) => h.ok).length;
     cv.text(1, y, "Feeds OK   ", C.cyan).text(12, y++, `${ok} of ${meta.health.length}`, ok === meta.health.length ? C.green : C.yellow);
     y++;
-    for (const line of wrap("Pages rebuild every 15 minutes. One feed failing never stops the others.", 38)) cv.text(1, y++, line, C.white);
+    for (const line of wrap("Pages rebuild every 30 minutes. One feed failing never stops the others.", 38)) cv.text(1, y++, line, C.white);
     subs.push({ rows: cv.toRows() });
   }
 

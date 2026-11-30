@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Bundle } from "../../shared/types";
 
-const REFRESH_MS = 15 * 60 * 1000;
+const REFRESH_MS = 30 * 60 * 1000;
 
 export type BundleState =
   | { status: "loading" }
@@ -10,7 +10,7 @@ export type BundleState =
 
 /**
  * Fetch the whole catalogue once (same-origin /api/bundle), then quietly re-fetch every
- * 15 minutes. Page flips never touch the network.
+ * 30 minutes. Page flips never touch the network.
  */
 export function useBundle(): BundleState {
   const [state, setState] = useState<BundleState>({ status: "loading" });

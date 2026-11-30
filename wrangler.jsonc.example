@@ -18,8 +18,8 @@
   // Create with: npx wrangler kv namespace create PAGE40_KV   (then paste the id here)
   "kv_namespaces": [{ "binding": "PAGE40_KV", "id": "<kv-namespace-id>" }],
 
-  // Rebuild the teletext bundle every 15 minutes.
-  "triggers": { "crons": ["*/15 * * * *"] },
+  // Rebuild the teletext bundle every 30 minutes.
+  "triggers": { "crons": ["*/30 * * * *"] },
 
   // Feed endpoints (public, no keys). Same names as .dev.vars.example. See docs/FEEDS.md.
   "vars": {

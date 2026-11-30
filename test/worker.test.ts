@@ -27,7 +27,7 @@ describe("worker routes", () => {
     const kv = memoryKv();
     await kv.put("page40:bundle", JSON.stringify({ meta: {}, pages: { "100": {} } }));
     const res = await worker.fetch(new Request(`${base}/api/bundle`), { PAGE40_KV: kv } as Env, ctx);
-    expect(res.headers.get("cache-control")).toBe("public, max-age=900, s-maxage=900");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=1800, s-maxage=1800");
     expect(res.headers.get("x-page40-source")).toBe("kv");
   });
 
