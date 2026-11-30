@@ -77,9 +77,9 @@ shows a "temporarily unavailable" page. Other sections are unaffected.
 - **Single bundle.** The cron job fetches every source in parallel, builds the whole catalogue,
   validates it (no row over 40 cells, no broken fastext links) and writes **one** JSON value to
   KV key `page40:bundle` (about 115-130 KB today). An invalid build is not written.
-- **`GET /api/bundle`** returns that value with `Cache-Control: public, max-age=300, s-maxage=300`
+- **`GET /api/bundle`** returns that value with `Cache-Control: public, max-age=900, s-maxage=900`
   and stores it in the edge cache via the Cache API. The browser loads it once and re-checks every
-  5 minutes; page flips never touch the network.
+  15 minutes; page flips never touch the network.
 - **`POST /api/refresh`** rebuilds on demand. If the `ADMIN_TOKEN` secret is set it requires
   `Authorization: Bearer <token>`. If it is not set, refresh is allowed only when
   `PAGE40_ENV=local` (as in `.dev.vars.example`) and returns 403 everywhere else.

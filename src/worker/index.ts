@@ -6,7 +6,7 @@ import { buildSeedBundle } from "./seed";
 
 const app = new Hono<{ Bindings: Env }>();
 
-const BUNDLE_CACHE = "public, max-age=300, s-maxage=300";
+const BUNDLE_CACHE = "public, max-age=900, s-maxage=900";
 
 function getDefaultCache(): Cache | undefined {
   return typeof caches !== "undefined" ? (caches as unknown as { default: Cache }).default : undefined;
